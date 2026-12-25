@@ -1,0 +1,61 @@
+:root{--ink:#173c34;--muted:#506960;--line:#d5dfd6;--paper:#f6f7f1;--lime:#c9ef99}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 'Avenir Next','Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+main,.bar{width:min(1200px,93%);margin:auto}
+header{background:#123b32;color:white}
+.bar,.bar strong,.intro,.toolbar,.actions,.line,#pager{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.bar{height:71px}
+.bar strong{font: bold 24px Georgia,serif;letter-spacing:-1px}
+.privacy,.micro{font:600 11px/1.5 'SFMono-Regular',Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.privacy{color:var(--lime)}
+.intro{margin:36px 0 25px;align-items:end}
+#mode{color:#825009}
+h1,h2{font:normal clamp(35px,4.7vw,64px)/1.1 Georgia,serif;letter-spacing:-.055em;margin:9px 0}
+p{margin:0;color:var(--muted)}
+button,input,select{font:inherit;color:inherit;border:1px solid #b7c6ba;padding:10px 15px;background:white;border-radius:7px;max-width:100%}
+button{font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
+button:hover{background:#e5efdf}
+button:disabled{opacity:.45;cursor:default}
+button.solid{color:white;background:var(--ink);padding:13px 20px}
+button.solid:hover{background:#2e5d4e}
+:focus-visible{outline:3px solid #e39734;outline-offset:2px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:white;border-radius:13px;overflow:hidden}
+.summary>div{padding:21px 22px;border-right:1px solid var(--line);min-width:0}
+.summary>div:last-child{background:#fff2d8;border:0;color:#754008}
+.summary b{display:block;font-size:clamp(20px,2.4vw,33px);letter-spacing:-.04em;overflow-wrap:anywhere;margin:4px 0}
+small{display:block;color:var(--muted);font-size:13px}
+#breakdown{display:flex;gap:7px 28px;flex-wrap:wrap;font-size:13px;padding:12px 3px 22px}
+.work{border-radius:12px;background:white;border:1px solid var(--line);overflow:hidden}
+.toolbar{padding:15px 18px;flex-wrap:wrap}
+#tabs{display:flex;gap:3px}
+#tabs button{background:none;border:0;padding:8px 11px}
+#tabs button[aria-pressed=true]{background:#e4efde}
+#tabs button:hover{box-shadow:inset 0 0 0 1px var(--line)}
+.guide{margin:0 20px 15px;font-size:13px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+th,td{border-block:1px solid #e4eae3;padding:13px 16px}
+th{background:#f5f8f4;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+td:first-child,td:nth-child(5){overflow-wrap:anywhere;min-width:144px;max-width:255px}
+td small{font-size:12px;line-height:1.5}
+.num{text-align:right;white-space:nowrap}
+tbody tr:hover{background:#fbfcf8}
+td input{width:158px;padding:7px 9px;border-color:var(--line);font-size:13px}
+.tag{display:inline-block;background:#fff0d2;color:#80410b;border-radius:5px;font-size:12px;font-weight:600;padding:4px 9px;white-space:nowrap}
+.Matched{background:#def1db;color:#1d5432}
+.Excluded,.Bank{background:#edf0f6;color:#46516a}
+.Variance,.Duplicate{background:#ffebe4;color:#9d3721}
+#pager{padding:12px 17px;font-size:13px}
+#pager button{padding:5px 12px}
+details,footer{margin:20px 0;color:var(--muted);font-size:14px}
+summary{cursor:pointer;color:var(--ink);font-weight:bold}
+details p{margin:8px 0;max-width:92ch}
+footer{padding-top:15px;border-top:1px solid var(--line);font-size:12px}
+dialog{width:min(500px,95vw);border:1px solid var(--line);border-radius:15px;color:inherit;padding:26px}
+dialog::backdrop{background:#0c2922a8}
+h2{font-size:34px}
+label{display:block;font-size:14px;font-weight:bold;margin-top:18px}
+label input,select{display:block;width:100%;margin:4px 0;font-weight:normal}
+.line>*{flex:1}
+#error{color:#9d3721;overflow-wrap:anywhere;margin:14px 0}
+@media(max-width:850px){.intro{align-items:start;flex-direction:column;margin-top:23px}.summary{grid-template-columns:1fr 1fr}.summary>div{padding:14px;border-bottom:1px solid var(--line)}.bar strong{font-size:20px}.privacy{font-size:9px;letter-spacing:0}.toolbar{padding:12px}.micro{font-size:10px}.actions{flex-wrap:wrap}#tabs button{padding:7px;font-size:13px}.bar{height:60px}}

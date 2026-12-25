@@ -1,0 +1,28 @@
+name: Bank format pilot
+description: Ask about the optional US$149 offline mapping pilot. No purchase is made.
+title: "[Pilot] Bank CSV layout"
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. No attachments, personal details, store names, account numbers or real data. Use synthetic examples only.
+  - type: dropdown
+    id: stores
+    attributes:
+      label: How many stores share one bank account?
+      options: ["One", "Two", "Three", "More than three"]
+    validations:
+      required: true
+  - type: textarea
+    id: job
+    attributes:
+      label: What did you have to change manually during the last review?
+      placeholder: Example — rename Credit to Amount and convert DD/MM/YYYY to YYYY-MM-DD.
+    validations:
+      required: true
+  - type: dropdown
+    id: interest
+    attributes:
+      label: What would be useful?
+      options: ["Discuss the US$149 mapping pilot", "Give feedback on the free tool"]
+    validations:
+      required: true
