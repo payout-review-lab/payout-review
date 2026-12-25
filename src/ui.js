@@ -81,12 +81,17 @@ el('importer').onsubmit=async event=>{
   } catch(e) { put('error',e.message); }
   finally { el('run').disabled=false; }
 };
-el('download').onclick=()=>{
-  const url=URL.createObjectURL(new Blob([reportCSV(batch,sample?'SYNTHETIC':'LOCAL')],{type:'text/csv;charset=utf-8'}));
+function saveCSV(filename,text) {
+  const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
   const link=document.createElement('a');
-  link.href=url; link.download=(sample?'sample-':'')+'payout-review-'+batch.currency+'.csv';
+  link.href=url; link.download=filename;
   link.click(); setTimeout(()=>URL.revokeObjectURL(url),30000);
-};
+}
+el('download').onclick=()=>saveCSV((sample?'sample-':'')+'payout-review-'+batch.currency+'.csv',reportCSV(batch,sample?'SYNTHETIC':'LOCAL'));
+// Always download the built-in examples, even when a private batch is open.
+el('sampleBank').onclick=()=>saveCSV('example-bank-USD.csv',example.at(-1).text);
+el('sampleStore').onclick=()=>saveCSV('example-Fern-USD.csv',example[0].text);
+el('sampleStore2').onclick=()=>saveCSV('example-Linen-USD.csv',example[1].text);
 function demo(){show(reconcile(example.slice(0,-1),example.at(-1)),true);}
 el('demo').onclick=()=>{if(safeToReplace()) demo();};
 demo();

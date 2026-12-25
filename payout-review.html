@@ -64,6 +64,10 @@ label{display:block;font-size:14px;font-weight:bold;margin-top:18px}
 label input,select{display:block;width:100%;margin:4px 0;font-weight:normal}
 .line>*{flex:1}
 #error{color:#9d3721;overflow-wrap:anywhere;margin:14px 0}
+a{color:#135d48;text-underline-offset:3px}
+.formats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.formats button{font-size:13px;padding:6px 10px;background:#f5f8f4}
+#mapping{margin:12px 0 0}
 @media(max-width:850px){.intro{align-items:start;flex-direction:column;margin-top:23px}.summary{grid-template-columns:1fr 1fr}.summary>div{padding:14px;border-bottom:1px solid var(--line)}.bar strong{font-size:20px}.privacy{font-size:9px;letter-spacing:0}.toolbar{padding:12px}.micro{font-size:10px}.actions{flex-wrap:wrap}#tabs button{padding:7px;font-size:13px}.bar{height:60px}}
 </style>
 <header><div class="bar">
@@ -97,7 +101,12 @@ label input,select{display:block;width:100%;margin:4px 0;font-weight:normal}
 <p>When a reference is missing, amount and date can suggest a record. A suggested credit stays in Bank only until you verify it independently. A credit can appear in several hints but is counted once. A bank row labeled B6 is CSV record 6 with the header counted as record 1. The same applies to P6 in a payout file.</p>
 <p>Review amounts represent payouts without a full match. They are not losses. Check the source statement, payout status and reference before acting. Exports include every row and your notes. Reloading or replacing a batch clears notes.</p>
 </details>
-<footer>Independent tool for bookkeeping review · No posting to accounts · v0.1.0</footer>
+<details id="pilot"><summary>Need a different bank CSV layout?</summary>
+<p>The standard tool is free. If you reformat the same columns every month, the optional US$149 one-time pilot covers one bank layout, one currency and up to three stores sharing an account.</p>
+<p>For example, a custom copy can read a day-first date and a Money In column directly. It includes a monthly checklist, a test report with fictional records and one mapping correction.</p>
+<p>Received an invitation? Reply with the format change you make each month. You can also <a href="https://github.com/payout-review-lab/payout-review/issues/new?template=pilot.yml" rel="noopener noreferrer" target="_blank">ask on GitHub ↗</a> (online, public). Use fictional examples only. Keep statements, names, screenshots and notes private. An inquiry is free.</p>
+</details>
+<footer>Independent tool for bookkeeping review · No posting to accounts · v0.1.1</footer>
 </main>
 <dialog id="picker"><form id="importer">
 <div class="micro">Local workspace</div><h2>Compare your exports</h2>
@@ -106,6 +115,12 @@ label input,select{display:block;width:100%;margin:4px 0;font-weight:normal}
 <small>Use the payouts summary with Payout Date, Status, Total, Currency and optional Bank Reference. Name each file after the store.</small>
 <label>2 &nbsp; Bank credits · one statement<input type="file" accept=".csv" required id="statement"></label>
 <small>Filter to relevant positive deposits. Use Date, Amount, Currency and optional Reference. Amounts must use a decimal point.</small>
+<div class="formats"><button id="sampleBank" type="button">↓ Bank CSV</button><button id="sampleStore" type="button">↓ Fern CSV</button><button id="sampleStore2" type="button">↓ Linen CSV</button></div>
+<small>These are fictional USD examples. Select Fern and Linen together as payouts and Bank as the statement to try a full run.</small>
+<details id="mapping"><summary>My bank uses different columns</summary>
+<p>Work on a copy. Rename the posting date to Date and the positive credit to Amount. Convert 25/11/2026 to 2026-11-25. Add the verified three-letter Currency to every row. Leave Reference blank if the bank provides no trace number.</p>
+<p>Prefer to reuse a custom layout? <a href="https://github.com/payout-review-lab/payout-review/blob/main/PILOT.md" rel="noopener noreferrer" target="_blank">See the US$149 pilot on GitHub ↗</a> (online). No file or entry is sent with this link. You can also reply to your invitation with a fictional example.</p>
+</details>
 <div class="line"><label>Currency<select id="currency"><option>USD</option><option>GBP</option><option>EUR</option><option>CAD</option><option>AUD</option><option>NZD</option></select></label><label>Days after payout<input type="number" id="days" min="0" max="31" value="5" required></label></div>
 <p role="alert" id="error"></p>
 <div class="actions"><button id="cancel" type="button">Cancel</button><button class="solid" id="run">Compare files</button></div>
@@ -342,12 +357,17 @@ el('importer').onsubmit=async event=>{
   } catch(e) { put('error',e.message); }
   finally { el('run').disabled=false; }
 };
-el('download').onclick=()=>{
-  const url=URL.createObjectURL(new Blob([reportCSV(batch,sample?'SYNTHETIC':'LOCAL')],{type:'text/csv;charset=utf-8'}));
+function saveCSV(filename,text) {
+  const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
   const link=document.createElement('a');
-  link.href=url; link.download=(sample?'sample-':'')+'payout-review-'+batch.currency+'.csv';
+  link.href=url; link.download=filename;
   link.click(); setTimeout(()=>URL.revokeObjectURL(url),30000);
-};
+}
+el('download').onclick=()=>saveCSV((sample?'sample-':'')+'payout-review-'+batch.currency+'.csv',reportCSV(batch,sample?'SYNTHETIC':'LOCAL'));
+// Always download the built-in examples, even when a private batch is open.
+el('sampleBank').onclick=()=>saveCSV('example-bank-USD.csv',example.at(-1).text);
+el('sampleStore').onclick=()=>saveCSV('example-Fern-USD.csv',example[0].text);
+el('sampleStore2').onclick=()=>saveCSV('example-Linen-USD.csv',example[1].text);
 function demo(){show(reconcile(example.slice(0,-1),example.at(-1)),true);}
 el('demo').onclick=()=>{if(safeToReplace()) demo();};
 demo();

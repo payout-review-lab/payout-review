@@ -58,4 +58,8 @@ label{display:block;font-size:14px;font-weight:bold;margin-top:18px}
 label input,select{display:block;width:100%;margin:4px 0;font-weight:normal}
 .line>*{flex:1}
 #error{color:#9d3721;overflow-wrap:anywhere;margin:14px 0}
+a{color:#135d48;text-underline-offset:3px}
+.formats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.formats button{font-size:13px;padding:6px 10px;background:#f5f8f4}
+#mapping{margin:12px 0 0}
 @media(max-width:850px){.intro{align-items:start;flex-direction:column;margin-top:23px}.summary{grid-template-columns:1fr 1fr}.summary>div{padding:14px;border-bottom:1px solid var(--line)}.bar strong{font-size:20px}.privacy{font-size:9px;letter-spacing:0}.toolbar{padding:12px}.micro{font-size:10px}.actions{flex-wrap:wrap}#tabs button{padding:7px;font-size:13px}.bar{height:60px}}
